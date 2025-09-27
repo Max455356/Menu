@@ -1,0 +1,2112 @@
+<html>
+<html lang="es">
+<head>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fusión MX-TH: Restaurante que combina lo mejor de la cocina mexicana y tailandesa. Descubre un menú interactivo, recetas auténticas, reservaciones en línea y pagos seguros.">
+    <title>Fusión MX-TH | Experiencia Culinaria Única</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #f8f8f8;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        /* Selector de idioma */
+        .language-selector {
+            position: fixed;
+            top: 1rem;
+            right: 2rem;
+            z-index: 1001;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #f8f8f8;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 1002;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            font-weight: 600;
+        }
+        
+        .lang-btn.active {
+            background: linear-gradient(45deg, #e31b23, #ffd700);
+            color: white;
+            box-shadow: 0 4px 15px rgba(227, 27, 35, 0.4);
+        }
+        
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 215, 0, 0.2);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(to bottom, rgba(10, 10, 10, 0.98), rgba(10, 10, 10, 0.92));
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .header-scrolled {
+            padding: 0.7rem 0;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
+            background: rgba(10, 10, 10, 0.98);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #e31b23, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 10px rgba(227, 27, 35, 0.3);
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 2px 15px rgba(227, 27, 35, 0.5);
+        }
+        
+        .logo-icon {
+            font-size: 1.8rem;
+            animation: spin 8s linear infinite;
+            filter: drop-shadow(0 2px 5px rgba(255, 215, 0, 0.5));
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2.5rem;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: #f8f8f8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nav-links a:hover {
+            color: #ffd700;
+            text-shadow: 0 1px 5px rgba(255, 215, 0, 0.5);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to right, #e31b23, #ffd700);
+            transition: width 0.4s ease;
+            box-shadow: 0 1px 3px rgba(227, 27, 35, 0.5);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Menú hamburguesa para móviles */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1002;
+            width: 30px;
+            height: 25px;
+            justify-content: space-between;
+        }
+        
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: #ffd700;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(255, 215, 0, 0.5);
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(11px) rotate(45deg);
+            background: #e31b23;
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-11px) rotate(-45deg);
+            background: #e31b23;
+        }
+        
+        /* Hero section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(26, 26, 26, 0.9) 100%), 
+                        radial-gradient(circle at 20% 50%, rgba(227, 27, 35, 0.25) 0%, transparent 50%), 
+                        radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.25) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: floatAround 15s infinite linear;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+            color: #e31b23;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 60%;
+            left: 80%;
+            animation-delay: 3s;
+            color: #ffd700;
+        }
+        
+        .floating-element:nth-child(3) {
+            top: 80%;
+            left: 20%;
+            animation-delay: 6s;
+            color: #e31b23;
+        }
+        
+        .floating-element:nth-child(4) {
+            top: 40%;
+            left: 70%;
+            animation-delay: 9s;
+            color: #ffd700;
+        }
+        
+        .floating-element:nth-child(5) {
+            top: 10%;
+            left: 50%;
+            animation-delay: 12s;
+            color: #e31b23;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(45deg, #e31b23, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.8s;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 1.1s;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #e31b23, #ffd700);
+            color: white;
+            box-shadow: 0 5px 20px rgba(227, 27, 35, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #ffd700;
+            border: 2px solid #ffd700;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 10px 25px rgba(227, 27, 35, 0.7);
+            background: linear-gradient(45deg, #ff2a34, #ffdf40);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.15);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        /* Secciones de menú */
+        .menu-section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 1rem;
+            color: #f8f8f8;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, #e31b23, #ffd700);
+            border-radius: 2px;
+            box-shadow: 0 2px 5px rgba(227, 27, 35, 0.5);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        /* Tarjetas con efecto de volteo */
+        .menu-card {
+            perspective: 1000px;
+            height: 350px;
+        }
+        
+        .menu-item {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .menu-item.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .menu-item-front, .menu-item-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .menu-item-front {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .menu-item-back {
+            background: linear-gradient(145deg, rgba(227, 27, 35, 0.15), rgba(255, 215, 0, 0.15));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .menu-item h3 {
+            font-size: 1.6rem;
+            color: #ffd700;
+            margin: 0;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .menu-item-icon {
+            font-size: 1.8rem;
+            color: #e31b23;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+        }
+        
+        .price-portions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            color: #ccc;
+        }
+        
+        .ingredients {
+            margin-bottom: 1.5rem;
+        }
+        
+        .ingredients h4, .recipe h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #ffd700;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .recipe {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .recipe::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -5px;
+            font-size: 2rem;
+            color: #e31b23;
+            font-family: serif;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flip-instruction {
+            text-align: center;
+            margin-top: auto;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Categorías de menú */
+        .category-section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .category-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            border-radius: 15px;
+            padding: 3rem 2rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .category-card:hover::before {
+            left: 100%;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 215, 0, 0.4);
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+        }
+        
+        .category-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 2px 5px rgba(255, 215, 0, 0.3));
+        }
+        
+        .category-card:hover .category-icon {
+            transform: scale(1.1);
+            color: #e31b23;
+            filter: drop-shadow(0 2px 8px rgba(227, 27, 35, 0.4));
+        }
+        
+        .category-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #f8f8f8;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .category-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Ubicación Section */
+        .location-section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .location-info {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            border-radius: 15px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .location-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #ffd700;
+            position: relative;
+            padding-bottom: 0.5rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .location-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #e31b23, #ffd700);
+            border-radius: 2px;
+            box-shadow: 0 2px 5px rgba(227, 27, 35, 0.5);
+        }
+        
+        .location-details {
+            margin-bottom: 2rem;
+        }
+        
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .location-detail i {
+            color: #ffd700;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+        }
+        
+        .location-map {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            height: 400px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to top, #0a0a0a, #1a1a1a);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #e31b23, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(227, 27, 35, 0.3);
+        }
+        
+        .footer-description {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #aaa;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links li {
+            margin: 0 1rem 1rem;
+        }
+        
+        .footer-links a {
+            color: #f8f8f8;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .footer-links a:hover {
+            color: #ffd700;
+            text-shadow: 0 1px 5px rgba(255, 215, 0, 0.5);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8f8f8;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(45deg, #e31b23, #ffd700);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(227, 27, 35, 0.5);
+            border-color: transparent;
+        }
+        
+        .copyright {
+            color: #888;
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Animaciones */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 20px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 40px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-20px, 20px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Efectos de partículas */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 8s infinite linear;
+            box-shadow: 0 0 5px #ffd700;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(20px);
+                opacity: 0;
+            }
+        }
+        
+        /* Efectos de scroll */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffd700;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 10;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+            filter: drop-shadow(0 1px 2px rgba(255, 215, 0, 0.5));
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: linear-gradient(135deg, rgba(10, 10, 10, 0.98), rgba(26, 26, 26, 0.95));
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.5s ease;
+                z-index: 1001;
+                padding: 2rem;
+                border-left: 1px solid rgba(255, 215, 0, 0.2);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 1.5rem 0;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .location-info {
+                padding: 1.5rem;
+            }
+            
+            .language-selector {
+                top: 0.5rem;
+                right: 1rem;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .menu-item-front, .menu-item-back {
+                padding: 1.5rem;
+            }
+            
+            .menu-card {
+                height: 300px;
+            }
+            
+            .category-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .category-icon {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Selector de idioma -->
+    <div class="language-selector">
+        <button class="lang-btn active" data-lang="es">ES</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-utensils logo-icon"></i>
+                <span class="logo-text" data-es="Fusión MX-TH" data-en="Fusion MX-TH">Fusión MX-TH</span>
+            </a>
+            
+            <!-- Menú hamburguesa para móviles -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio" data-es="Inicio" data-en="Home">Inicio</a></li>
+                <li><a href="#comida-fusion" data-es="Fusión" data-en="Fusion">Fusión</a></li>
+                <li><a href="#categorias" data-es="Categorías" data-en="Categories">Categorías</a></li>
+                <li><a href="#ubicacion" data-es="Ubicación" data-en="Location">Ubicación</a></li>
+                <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="floating-elements">
+            <div class="floating-element"><i class="fas fa-pepper-hot"></i></div>
+            <div class="floating-element"><i class="fas fa-leaf"></i></div>
+            <div class="floating-element"><i class="fas fa-fire"></i></div>
+            <div class="floating-element"><i class="fas fa-mortar-pestle"></i></div>
+            <div class="floating-element"><i class="fas fa-seedling"></i></div>
+        </div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1 data-es="Fusión Mexicana-Tailandesa" data-en="Mexican-Thai Fusion">Fusión Mexicana-Tailandesa</h1>
+            <p data-es="Descubre una experiencia culinaria única donde los sabores vibrantes de México se encuentran con la delicadeza aromática de Tailandia" 
+               data-en="Discover a unique culinary experience where the vibrant flavors of Mexico meet the aromatic delicacy of Thailand">
+               Descubre una experiencia culinaria única donde los sabores vibrantes de México se encuentran con la delicadeza aromática de Tailandia
+            </p>
+            <div class="hero-buttons">
+                <a href="#comida-fusion" class="btn btn-primary" data-es="Explorar Menú" data-en="Explore Menu">Explorar Menú</a>
+                <a href="#contacto" class="btn btn-secondary" data-es="Reservar Mesa" data-en="Book a Table">Reservar Mesa</a>
+            </div>
+        </div>
+        <!-- Flecha animada funcional -->
+        <div class="scroll-indicator" id="scrollIndicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Comida Fusión -->
+    <section class="menu-section" id="comida-fusion">
+        <div class="section-title">
+            <h2 data-es="Comida Fusión" data-en="Fusion Food">Comida Fusión</h2>
+        </div>
+        <div class="menu-grid">
+            <!-- Elotitos -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Elotitos" data-en="Mexican Street Corn">Elotitos</h3>
+                            <i class="fas fa-corn menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$120 MXN" data-en="$6 USD">$120 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Elotes tiernos, mantequilla, salsa de soya, shichimi" 
+                               data-en="Tender corn, butter, soy sauce, shichimi">
+                               Elotes tiernos, mantequilla, salsa de soya, shichimi
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Asar los elotes al carbón o en un sartén grill hasta que estén dorados. Mezclar la mantequilla con la salsa de soya y untar sobre los elotes calientes. Espolvorear shichimi al gusto y servir." 
+                               data-en="Grill the corn on charcoal or a grill pan until golden. Mix butter with soy sauce and spread on hot corn. Sprinkle with shichimi to taste and serve.">
+                               Asar los elotes al carbón o en un sartén grill hasta que estén dorados. Mezclar la mantequilla con la salsa de soya y untar sobre los elotes calientes. Espolvorear shichimi al gusto y servir.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rollitos Thai -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Rollitos Thai" data-en="Thai Spring Rolls">Rollitos Thai</h3>
+                            <i class="fas fa-leaf menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$150 MXN" data-en="$7.5 USD">$150 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Papel de arroz, lechuga, zanahoria, pepino, pimiento rojo, aguacate, jugo de limón, chile serrano" 
+                               data-en="Rice paper, lettuce, carrot, cucumber, red bell pepper, avocado, lime juice, serrano chili">
+                               Papel de arroz, lechuga, zanahoria, pepino, pimiento rojo, aguacate, jugo de limón, chile serrano
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Hidratar el papel de arroz en agua tibia por 10-15 segundos. Colocar las verduras sobre el papel y enrollar firmemente. Mezclar aguacate, limón, chile y sal para hacer el guacamole picante. Servir los rollitos acompañados del guacamole." 
+                               data-en="Soak rice paper in warm water for 10-15 seconds. Place vegetables on the paper and roll firmly. Mix avocado, lime, chili and salt to make spicy guacamole. Serve the rolls with guacamole.">
+                               Hidratar el papel de arroz en agua tibia por 10-15 segundos. Colocar las verduras sobre el papel y enrollar firmemente. Mezclar aguacate, limón, chile y sal para hacer el guacamole picante. Servir los rollitos acompañados del guacamole.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dumplings de Cochinita pibil -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Dumplings de Cochinita Pibil" data-en="Cochinita Pibil Dumplings">Dumplings de Cochinita Pibil</h3>
+                            <i class="fas fa-dumpling menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$180 MXN" data-en="$9 USD">$180 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Carne de cerdo, achiote, jugo de naranja agria, ajo, hoja de plátano, láminas de wonton, cebolla morada, chile habanero" 
+                               data-en="Pork meat, achiote, bitter orange juice, garlic, banana leaf, wonton wrappers, purple onion, habanero chili">
+                               Carne de cerdo, achiote, jugo de naranja agria, ajo, hoja de plátano, láminas de wonton, cebolla morada, chile habanero
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Marinar la carne de cerdo con achiote, jugo de naranja agria y especias. Envolver en hojas de plátano y cocinar al vapor. Servir en dumplings con cebolla morada y chile habanero." 
+                               data-en="Marinate pork meat with achiote, bitter orange juice and spices. Wrap in banana leaves and steam cook. Serve in dumplings with purple onion and habanero chili.">
+                               Marinar la carne de cerdo con achiote, jugo de naranja agria y especias. Envolver en hojas de plátano y cocinar al vapor. Servir en dumplings con cebolla morada y chile habanero.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ceviche con leche de coco y habanero con mango -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Ceviche Fusión" data-en="Fusion Ceviche">Ceviche Fusión</h3>
+                            <i class="fas fa-fish menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$220 MXN" data-en="$11 USD">$220 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Pescado blanco, leche de coco, jugo de limón, jugo de naranja, cebolla morada, chile habanero, pepino, mango, cilantro, jengibre" 
+                               data-en="White fish, coconut milk, lime juice, orange juice, purple onion, habanero chili, cucumber, mango, cilantro, ginger">
+                               Pescado blanco, leche de coco, jugo de limón, jugo de naranja, cebolla morada, chile habanero, pepino, mango, cilantro, jengibre
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Marinar el pescado con jugos cítricos. Agregar leche de coco y vegetales. Servir con cilantro fresco y tostadas." 
+                               data-en="Marinate fish with citrus juices. Add coconut milk and vegetables. Serve with fresh cilantro and tostadas.">
+                               Marinar el pescado con jugos cítricos. Agregar leche de coco y vegetales. Servir con cilantro fresco y tostadas.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías de Menú -->
+    <section class="category-section" id="categorias">
+        <div class="section-title">
+            <h2 data-es="Explorar Categorías" data-en="Explore Categories">Explorar Categorías</h2>
+        </div>
+        <div class="category-grid">
+            <!-- Comida Mexicana -->
+            <div class="category-card" id="mexicana-card">
+                <i class="fas fa-pepper-hot category-icon"></i>
+                <h3 data-es="Comida Mexicana" data-en="Mexican Food">Comida Mexicana</h3>
+                <p data-es="Descubre nuestros auténticos platillos mexicanos con un toque especial" 
+                   data-en="Discover our authentic Mexican dishes with a special touch">
+                   Descubre nuestros auténticos platillos mexicanos con un toque especial
+                </p>
+                <a href="#comida-mexicana" class="btn btn-primary" data-es="Ver Menú" data-en="View Menu">Ver Menú</a>
+            </div>
+            
+            <!-- Comida Tailandesa -->
+            <div class="category-card" id="tailandesa-card">
+                <i class="fas fa-leaf category-icon"></i>
+                <h3 data-es="Comida Tailandesa" data-en="Thai Food">Comida Tailandesa</h3>
+                <p data-es="Sabores auténticos de Tailandia preparados con ingredientes frescos" 
+                   data-en="Authentic Thai flavors prepared with fresh ingredients">
+                   Sabores auténticos de Tailandia preparados con ingredientes frescos
+                </p>
+                <a href="#comida-tailandesa" class="btn btn-primary" data-es="Ver Menú" data-en="View Menu">Ver Menú</a>
+            </div>
+            
+            <!-- Bebidas -->
+            <div class="category-card" id="bebidas-card">
+                <i class="fas fa-cocktail category-icon"></i>
+                <h3 data-es="Bebidas" data-en="Drinks">Bebidas</h3>
+                <p data-es="Refrescantes combinaciones que fusionan lo mejor de ambos mundos" 
+                   data-en="Refreshing combinations that fuse the best of both worlds">
+                   Refrescantes combinaciones que fusionan lo mejor de ambos mundos
+                </p>
+                <a href="#bebidas" class="btn btn-primary" data-es="Ver Menú" data-en="View Menu">Ver Menú</a>
+            </div>
+            
+            <!-- Postres -->
+            <div class="category-card" id="postres-card">
+                <i class="fas fa-ice-cream category-icon"></i>
+                <h3 data-es="Postres" data-en="Desserts">Postres</h3>
+                <p data-es="Dulces delicias que combinan tradición mexicana y tailandesa" 
+                   data-en="Sweet delights combining Mexican and Thai traditions">
+                   Dulces delicias que combinan tradición mexicana y tailandesa
+                </p>
+                <a href="#postres" class="btn btn-primary" data-es="Ver Menú" data-en="View Menu">Ver Menú</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación Section -->
+    <section class="location-section" id="ubicacion">
+        <div class="section-title">
+            <h2 data-es="Ubicación" data-en="Location">Ubicación</h2>
+        </div>
+        <div class="location-container">
+            <div class="location-info">
+                <h3 data-es="Visítanos" data-en="Visit Us">Visítanos</h3>
+                <div class="location-details">
+                    <div class="location-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4 data-es="Dirección" data-en="Address">Dirección</h4>
+                            <p data-es="Av. Insurgentes Sur 123, Col. Roma, CDMX" 
+                               data-en="Av. Insurgentes Sur 123, Col. Roma, Mexico City">
+                               Av. Insurgentes Sur 123, Col. Roma, CDMX
+                            </p>
+                        </div>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4 data-es="Horario" data-en="Hours">Horario</h4>
+                            <p data-es="Lunes a Domingo: 12:00 - 22:00 hrs" 
+                               data-en="Monday to Sunday: 12:00 - 22:00 hrs">
+                               Lunes a Domingo: 12:00 - 22:00 hrs
+                            </p>
+                        </div>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4 data-es="Teléfono" data-en="Phone">Teléfono</h4>
+                            <p>+52 55 1234 5678</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#contacto" class="btn btn-primary" data-es="Reservar Ahora" data-en="Book Now">Reservar Ahora</a>
+            </div>
+            <div class="location-map">
+                <!-- Mapa de Google Maps -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.888578342931!2d-99.1699494845933!3d19.41951124620883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff3a2b559b0d%3A0x5e5e5e5e5e5e5e5e!2sAv.%20Insurgentes%20Sur%20123%2C%20Roma%20Nte.%2C%20Cuauht%C3%A9moc%2C%2006700%20Ciudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses!2smx!4v1631234567890!5m2!1ses!2smx" 
+                        allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-logo">Fusión MX-TH</div>
+            <p class="footer-description" data-es="Una experiencia culinaria única que fusiona los sabores vibrantes de México con la delicadeza aromática de Tailandia." 
+               data-en="A unique culinary experience that fuses the vibrant flavors of Mexico with the aromatic delicacy of Thailand.">
+               Una experiencia culinaria única que fusiona los sabores vibrantes de México con la delicadeza aromática de Tailandia.
+            </p>
+            <ul class="footer-links">
+                <li><a href="#inicio"><i class="fas fa-home"></i> <span data-es="Inicio" data-en="Home">Inicio</span></a></li>
+                <li><a href="#comida-fusion"><i class="fas fa-utensils"></i> <span data-es="Fusión" data-en="Fusion">Fusión</span></a></li>
+                <li><a href="#categorias"><i class="fas fa-th-large"></i> <span data-es="Categorías" data-en="Categories">Categorías</span></a></li>
+                <li><a href="#ubicacion"><i class="fas fa-map-marker-alt"></i> <span data-es="Ubicación" data-en="Location">Ubicación</span></a></li>
+                <li><a href="#contacto"><i class="fas fa-phone"></i> <span data-es="Contacto" data-en="Contact">Contacto</span></a></li>
+            </ul>
+            <div class="social-links">
+                <a href="https://wa.me/525512345678" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/fusionmxth" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/fusionmxth" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.tripadvisor.com/Restaurant" target="_blank"><i class="fab fa-tripadvisor"></i></a>
+            </div>
+            <p class="copyright" data-es="© 2023 Fusión Mexicana-Tailandesa. Todos los derechos reservados." 
+               data-en="© 2023 Mexican-Thai Fusion. All rights reserved.">
+               © 2023 Fusión Mexicana-Tailandesa. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Secciones ocultas que se muestran al hacer clic en las categorías -->
+    
+    <!-- Comida Mexicana (oculta inicialmente) -->
+    <section class="menu-section" id="comida-mexicana" style="display: none;">
+        <div class="section-title">
+            <h2 data-es="Comida Mexicana" data-en="Mexican Food">Comida Mexicana</h2>
+        </div>
+        <div class="menu-grid">
+            <!-- Sopa de Milpa -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Sopa de Milpa" data-en="Milpa Soup">Sopa de Milpa</h3>
+                            <i class="fas fa-utensil-spoon menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$140 MXN" data-en="$7 USD">$140 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Cebolla, elote, chilacayote, chile poblano, flor de calabaza, epazote" 
+                               data-en="Onion, corn, chilacayote, poblano chili, squash blossom, epazote">
+                               Cebolla, elote, chilacayote, chile poblano, flor de calabaza, epazote
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Saltear cebolla y elote. Añadir chile poblano y fondo vegetal. Incorporar chilacayote y flor de calabaza al final." 
+                               data-en="Sauté onion and corn. Add poblano chili and vegetable broth. Incorporate chilacayote and squash blossom at the end.">
+                               Saltear cebolla y elote. Añadir chile poblano y fondo vegetal. Incorporar chilacayote y flor de calabaza al final.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Crema de chicharrón -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Crema de Chicharrón" data-en="Pork Rind Cream Soup">Crema de Chicharrón</h3>
+                            <i class="fas fa-bacon menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$160 MXN" data-en="$8 USD">$160 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Chicharrón de cerdo, cebolla, crema, leche, fondo de ave, epazote, aceite de chile verde" 
+                               data-en="Pork rinds, onion, cream, milk, chicken broth, epazote, green chili oil">
+                               Chicharrón de cerdo, cebolla, crema, leche, fondo de ave, epazote, aceite de chile verde
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Sofreír cebolla y chicharrón. Incorporar leche y fondo. Temperar con crema y añadir epazote. Servir con aceite de chile verde." 
+                               data-en="Sauté onion and pork rinds. Add milk and broth. Temper with cream and add epazote. Serve with green chili oil.">
+                               Sofreír cebolla y chicharrón. Incorporar leche y fondo. Temperar con crema y añadir epazote. Servir con aceite de chile verde.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mixiote de Carnero -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Mixiote de Carnero" data-en="Lamb Mixiote">Mixiote de Carnero</h3>
+                            <i class="fas fa-drumstick-bite menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$280 MXN" data-en="$14 USD">$280 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Carnero, mixiotes, chiles, hierbas de olor, especias" 
+                               data-en="Lamb, mixiote leaves, chilies, aromatic herbs, spices">
+                               Carnero, mixiotes, chiles, hierbas de olor, especias
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Adobar el carnero con especias. Envolver en mixiotes y cocinar al vapor. Servir con cebolla morada y cilantro." 
+                               data-en="Marinate lamb with spices. Wrap in mixiote leaves and steam cook. Serve with purple onion and cilantro.">
+                               Adobar el carnero con especias. Envolver en mixiotes y cocinar al vapor. Servir con cebolla morada y cilantro.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sopa Tarasca -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Sopa Tarasca" data-en="Tarascan Soup">Sopa Tarasca</h3>
+                            <i class="fas fa-utensil-spoon menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$150 MXN" data-en="$7.5 USD">$150 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Jitomate, cebolla, ajo, chile guajillo, tortilla, fondo de ave, orégano, epazote, queso cotija" 
+                               data-en="Tomato, onion, garlic, guajillo chili, tortilla, chicken broth, oregano, epazote, cotija cheese">
+                               Jitomate, cebolla, ajo, chile guajillo, tortilla, fondo de ave, orégano, epazote, queso cotija
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Preparar caldillo con jitomate y chiles. Freír tortillas y chile pasilla. Servir la sopa con queso cotija y decoraciones." 
+                               data-en="Prepare broth with tomato and chilies. Fry tortillas and pasilla chili. Serve soup with cotija cheese and garnishes.">
+                               Preparar caldillo con jitomate y chiles. Freír tortillas y chile pasilla. Servir la sopa con queso cotija y decoraciones.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#categorias" class="btn btn-secondary" data-es="Volver a Categorías" data-en="Back to Categories">Volver a Categorías</a>
+        </div>
+    </section>
+
+    <!-- Comida Tailandesa (oculta inicialmente) -->
+    <section class="menu-section" id="comida-tailandesa" style="display: none;">
+        <div class="section-title">
+            <h2 data-es="Comida Tailandesa" data-en="Thai Food">Comida Tailandesa</h2>
+        </div>
+        <div class="menu-grid">
+            <!-- Pad Thai -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Pad Thai" data-en="Pad Thai">Pad Thai</h3>
+                            <i class="fas fa-utensils menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$200 MXN" data-en="$10 USD">$200 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="2 porciones" data-en="2 servings">2 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Fideos de arroz, camarones, huevo, ajo, zanahoria, pimiento rojo, cebolla morada, brotes de soya, salsa de soya, miel, cacahuates" 
+                               data-en="Rice noodles, shrimp, egg, garlic, carrot, red bell pepper, purple onion, bean sprouts, soy sauce, honey, peanuts">
+                               Fideos de arroz, camarones, huevo, ajo, zanahoria, pimiento rojo, cebolla morada, brotes de soya, salsa de soya, miel, cacahuates
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Saltear ajo y camarones. Cocinar huevo. Combinar con fideos y vegetales. Mezclar con salsa de soya y miel. Servir con cacahuates." 
+                               data-en="Sauté garlic and shrimp. Cook egg. Combine with noodles and vegetables. Mix with soy sauce and honey. Serve with peanuts.">
+                               Saltear ajo y camarones. Cocinar huevo. Combinar con fideos y vegetales. Mezclar con salsa de soya y miel. Servir con cacahuates.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Karin gai -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Karin Gai" data-en="Yellow Curry Chicken">Karin Gai</h3>
+                            <i class="fas fa-drumstick-bite menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$220 MXN" data-en="$11 USD">$220 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="2 porciones" data-en="2 servings">2 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Pechuga de pollo, curry amarillo, leche de coco, caldo de pollo, papa, zanahoria, cúrcuma, comino, chile serrano, salsa de pescado" 
+                               data-en="Chicken breast, yellow curry, coconut milk, chicken broth, potato, carrot, turmeric, cumin, serrano chili, fish sauce">
+                               Pechuga de pollo, curry amarillo, leche de coco, caldo de pollo, papa, zanahoria, cúrcuma, comino, chile serrano, salsa de pescado
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Sellar el pollo. Sofreír pasta de curry. Añadir leche de coco y caldo. Cocinar verduras. Incorporar pollo y especias. Servir con arroz." 
+                               data-en="Sear chicken. Sauté curry paste. Add coconut milk and broth. Cook vegetables. Incorporate chicken and spices. Serve with rice.">
+                               Sellar el pollo. Sofreír pasta de curry. Añadir leche de coco y caldo. Cocinar verduras. Incorporar pollo y especias. Servir con arroz.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sopa de calabaza y coco -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Sopa de Calabaza y Coco" data-en="Pumpkin Coconut Soup">Sopa de Calabaza y Coco</h3>
+                            <i class="fas fa-utensil-spoon menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$180 MXN" data-en="$9 USD">$180 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="4 porciones" data-en="4 servings">4 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Calabaza, leche de coco, cebolla, ajo, pasta de curry roja, salsa de pescado" 
+                               data-en="Pumpkin, coconut milk, onion, garlic, red curry paste, fish sauce">
+                               Calabaza, leche de coco, cebolla, ajo, pasta de curry roja, salsa de pescado
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Sofreír ajo y cebolla. Añadir pasta de curry. Incorporar calabaza y leche de coco. Cocinar hasta ablandar. Licuar hasta obtener crema." 
+                               data-en="Sauté garlic and onion. Add curry paste. Incorporate pumpkin and coconut milk. Cook until soft. Blend until creamy.">
+                               Sofreír ajo y cebolla. Añadir pasta de curry. Incorporar calabaza y leche de coco. Cocinar hasta ablandar. Licuar hasta obtener crema.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Paleta de cordero -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Paleta de Cordero" data-en="Lamb Shank">Paleta de Cordero</h3>
+                            <i class="fas fa-drumstick-bite menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$320 MXN" data-en="$16 USD">$320 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="2 porciones" data-en="2 servings">2 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Paletilla de cordero, curry massaman, canela, anís, caldo de pollo, papa, cebolla" 
+                               data-en="Lamb shank, massaman curry, cinnamon, star anise, chicken broth, potato, onion">
+                               Paletilla de cordero, curry massaman, canela, anís, caldo de pollo, papa, cebolla
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Mezclar curry con leche de coco y caldo. Cubrir la paletilla con la salsa. Añadir cebolla, anís y papa. Asar durante 1 hora." 
+                               data-en="Mix curry with coconut milk and broth. Cover shank with sauce. Add onion, anise and potato. Roast for 1 hour.">
+                               Mezclar curry con leche de coco y caldo. Cubrir la paletilla con la salsa. Añadir cebolla, anís y papa. Asar durante 1 hora.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gai yang -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Gai Yang" data-en="Grilled Chicken">Gai Yang</h3>
+                            <i class="fas fa-drumstick-bite menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$240 MXN" data-en="$12 USD">$240 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="2 porciones" data-en="2 servings">2 porciones</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Muslo de pollo, ajo, limoncillo, jugo de lima, chile rojo, salsa de pescado, jerez, azúcar morena, aceite de sésamo, miel, pimienta" 
+                               data-en="Chicken thigh, garlic, lemongrass, lime juice, red chili, fish sauce, sherry, brown sugar, sesame oil, honey, pepper">
+                               Muslo de pollo, ajo, limoncillo, jugo de lima, chile rojo, salsa de pescado, jerez, azúcar morena, aceite de sésamo, miel, pimienta
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Marinar el pollo con todos los ingredientes por 3-24 horas. Asar a la parrilla hasta dorar. Servir con salsa de acompañamiento." 
+                               data-en="Marinate chicken with all ingredients for 3-24 hours. Grill until golden. Serve with dipping sauce.">
+                               Marinar el pollo con todos los ingredientes por 3-24 horas. Asar a la parrilla hasta dorar. Servir con salsa de acompañamiento.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#categorias" class="btn btn-secondary" data-es="Volver a Categorías" data-en="Back to Categories">Volver a Categorías</a>
+        </div>
+    </section>
+
+    <!-- Bebidas (oculta inicialmente) -->
+    <section class="menu-section" id="bebidas" style="display: none;">
+        <div class="section-title">
+            <h2 data-es="Bebidas" data-en="Drinks">Bebidas</h2>
+        </div>
+        <div class="menu-grid">
+            <!-- Dragon Fruit Mezcalito -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Dragon Fruit Mezcalito" data-en="Dragon Fruit Mezcal">Dragon Fruit Mezcalito</h3>
+                            <i class="fas fa-cocktail menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$120 MXN" data-en="$6 USD">$120 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="1 porción" data-en="1 serving">1 porción</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Mezcal, pulpa de dragon fruit, jugo de naranja, bitter de jengibre, jarabe simple" 
+                               data-en="Mezcal, dragon fruit pulp, orange juice, ginger bitter, simple syrup">
+                               Mezcal, pulpa de dragon fruit, jugo de naranja, bitter de jengibre, jarabe simple
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Licuar dragon fruit con jugo de naranja. Mezclar con mezcal en shaker. Servir con hielo y gotas de bitter de jengibre." 
+                               data-en="Blend dragon fruit with orange juice. Mix with mezcal in shaker. Serve with ice and drops of ginger bitter.">
+                               Licuar dragon fruit con jugo de naranja. Mezclar con mezcal en shaker. Servir con hielo y gotas de bitter de jengibre.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Coco Siam -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Coco Siam" data-en="Siam Coconut">Coco Siam</h3>
+                            <i class="fas fa-cocktail menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$100 MXN" data-en="$5 USD">$100 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="1 porción" data-en="1 serving">1 porción</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Menta fresca, jugo de limón, pepino, miel, agua de coco" 
+                               data-en="Fresh mint, lime juice, cucumber, honey, coconut water">
+                               Menta fresca, jugo de limón, pepino, miel, agua de coco
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Infusionar agua de coco con menta y pepino. Añadir jugo de limón y miel. Servir en vaso alto con hielo." 
+                               data-en="Infuse coconut water with mint and cucumber. Add lime juice and honey. Serve in tall glass with ice.">
+                               Infusionar agua de coco con menta y pepino. Añadir jugo de limón y miel. Servir en vaso alto con hielo.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Jamaica Fizz -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Jamaica Fizz" data-en="Hibiscus Fizz">Jamaica Fizz</h3>
+                            <i class="fas fa-cocktail menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$110 MXN" data-en="$5.5 USD">$110 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="1 porción" data-en="1 serving">1 porción</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Infusión de jamaica, soda de lychee, jugo de limón, azúcar" 
+                               data-en="Hibiscus infusion, lychee soda, lime juice, sugar">
+                               Infusión de jamaica, soda de lychee, jugo de limón, azúcar
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Preparar infusión de jamaica. Escarchar vaso con limón y azúcar. Añadir hielo, infusión y soda de lychee." 
+                               data-en="Prepare hibiscus infusion. Rim glass with lime and sugar. Add ice, infusion and lychee soda.">
+                               Preparar infusión de jamaica. Escarchar vaso con limón y azúcar. Añadir hielo, infusión y soda de lychee.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Horchata Tai -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Horchata Tai" data-en="Thai Horchata">Horchata Tai</h3>
+                            <i class="fas fa-glass-whiskey menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$90 MXN" data-en="$4.5 USD">$90 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="1 porción" data-en="1 serving">1 porción</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Agua, leche de coco, arroz blanco, canela, cardamomo" 
+                               data-en="Water, coconut milk, white rice, cinnamon, cardamom">
+                               Agua, leche de coco, arroz blanco, canela, cardamomo
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Remojar arroz. Licuar y colar. Infusionar leche de coco con canela y cardamomo. Mezclar y endulzar. Servir con hielo." 
+                               data-en="Soak rice. Blend and strain. Infuse coconut milk with cinnamon and cardamom. Mix and sweeten. Serve with ice.">
+                               Remojar arroz. Licuar y colar. Infusionar leche de coco con canela y cardamomo. Mezclar y endulzar. Servir con hielo.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#categorias" class="btn btn-secondary" data-es="Volver a Categorías" data-en="Back to Categories">Volver a Categorías</a>
+        </div>
+    </section>
+
+    <!-- Postres (oculta inicialmente) -->
+    <section class="menu-section" id="postres" style="display: none;">
+        <div class="section-title">
+            <h2 data-es="Postres" data-en="Desserts">Postres</h2>
+        </div>
+        <div class="menu-grid">
+            <!-- Flan de coco y piloncillo -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Flan de Coco y Piloncillo" data-en="Coconut Piloncillo Flan">Flan de Coco y Piloncillo</h3>
+                            <i class="fas fa-ice-cream menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$90 MXN" data-en="$4.5 USD">$90 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="1 porción" data-en="1 serving">1 porción</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Huevo, leche de coco, yema de huevo, piloncillo, jengibre" 
+                               data-en="Egg, coconut milk, egg yolk, piloncillo, ginger">
+                               Huevo, leche de coco, yema de huevo, piloncillo, jengibre
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Preparar caramelo de piloncillo. Batir huevos con leche de coco y jengibre. Hornear a baño maría. Refrigerar antes de servir." 
+                               data-en="Prepare piloncillo caramel. Whisk eggs with coconut milk and ginger. Bake in water bath. Refrigerate before serving.">
+                               Preparar caramelo de piloncillo. Batir huevos con leche de coco y jengibre. Hornear a baño maría. Refrigerar antes de servir.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Plátanos fritos con cajeta y coco tostado -->
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-front">
+                        <div class="menu-item-header">
+                            <h3 data-es="Plátanos Fritos con Cajeta" data-en="Fried Plantains with Cajeta">Plátanos Fritos con Cajeta</h3>
+                            <i class="fas fa-ice-cream menu-item-icon"></i>
+                        </div>
+                        <div class="price-portions">
+                            <span><i class="fas fa-tag"></i> <span data-es="$80 MXN" data-en="$4 USD">$80 MXN</span></span>
+                            <span><i class="fas fa-users"></i> <span data-es="1 porción" data-en="1 serving">1 porción</span></span>
+                        </div>
+                        <div class="ingredients">
+                            <h4 data-es="Ingredientes" data-en="Ingredients">Ingredientes</h4>
+                            <p data-es="Plátano macho, harina, huevo, pan molido, cajeta, coco rallado" 
+                               data-en="Plantain, flour, egg, breadcrumbs, cajeta, shredded coconut">
+                               Plátano macho, harina, huevo, pan molido, cajeta, coco rallado
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para ver la receta
+                        </div>
+                    </div>
+                    <div class="menu-item-back">
+                        <div class="recipe">
+                            <h4 data-es="Receta" data-en="Recipe">Receta</h4>
+                            <p data-es="Cortar plátano en rodajas. Rebozar con harina, huevo y pan molido. Freír hasta dorar. Servir con cajeta y coco tostado." 
+                               data-en="Cut plantain into slices. Coat with flour, egg and breadcrumbs. Fry until golden. Serve with cajeta and toasted coconut.">
+                               Cortar plátano en rodajas. Rebozar con harina, huevo y pan molido. Freír hasta dorar. Servir con cajeta y coco tostado.
+                            </p>
+                        </div>
+                        <div class="flip-instruction">
+                            <i class="fas fa-sync-alt"></i> Haz clic para volver
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#categorias" class="btn btn-secondary" data-es="Volver a Categorías" data-en="Back to Categories">Volver a Categorías</a>
+        </div>
+    </section>
+
+    <script>
+        // Efecto de scroll en el header
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // Menú hamburguesa para móviles
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll para enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Calcular la posición teniendo en cuenta el header fijo
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hacer que la flecha funcione
+        document.getElementById('scrollIndicator').addEventListener('click', function() {
+            const targetElement = document.getElementById('comida-fusion');
+            if (targetElement) {
+                const headerHeight = document.getElementById('header').offsetHeight;
+                const targetPosition = targetElement.offsetTop - headerHeight;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // Efecto de volteo para las tarjetas de menú
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('flipped');
+            });
+        });
+
+        // Cambio de idioma
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                
+                // Actualizar botones activos
+                document.querySelectorAll('.lang-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Cambiar idioma de todos los elementos
+                document.querySelectorAll('[data-es]').forEach(element => {
+                    if (lang === 'es') {
+                        element.textContent = element.getAttribute('data-es');
+                    } else if (lang === 'en') {
+                        element.textContent = element.getAttribute('data-en');
+                    }
+                });
+            });
+        });
+
+        // Mostrar/ocultar secciones de categorías
+        document.querySelectorAll('.category-card a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                // Ocultar todas las secciones de categorías
+                document.querySelectorAll('.menu-section').forEach(section => {
+                    if (section.id !== 'comida-fusion') {
+                        section.style.display = 'none';
+                    }
+                });
+                
+                // Mostrar la sección seleccionada
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    
+                    // Desplazarse a la sección
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetSection.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Botones "Volver a Categorías"
+        document.querySelectorAll('a[href="#categorias"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#categorias') {
+                    e.preventDefault();
+                    
+                    // Ocultar todas las secciones de categorías
+                    document.querySelectorAll('.menu-section').forEach(section => {
+                        if (section.id !== 'comida-fusion') {
+                            section.style.display = 'none';
+                        }
+                    });
+                    
+                    // Desplazarse a la sección de categorías
+                    const categoriasSection = document.getElementById('categorias');
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = categoriasSection.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Crear partículas animadas
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Posición aleatoria
+                particle.style.left = Math.random() * 100 + 'vw';
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 3 + 1;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                
+                // Color aleatorio (entre mexicano y tailandés)
+                const colors = ['#e31b23', '#ffd700'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Duración y delay aleatorios
+                const duration = Math.random() * 10 + 5;
+                const delay = Math.random() * 5;
+                particle.style.animationDuration = duration + 's';
+                particle.style.animationDelay = delay + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Inicializar partículas cuando la página cargue
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
